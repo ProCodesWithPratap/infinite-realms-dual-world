@@ -68,12 +68,48 @@ export const GameCanvas2D: React.FC<GameCanvas2DProps> = ({ players, gameState }
           ctx.fillStyle = BIOME_COLORS[biome];
           ctx.fillRect(cx * chunkSizePixels, cy * chunkSizePixels, chunkSizePixels + 1, chunkSizePixels + 1);
 
-          // Draw some noise elements for texture
-          ctx.fillStyle = 'rgba(0,0,0,0.05)';
+          // Biome specific details
           const h = hash(cx, cy);
-          if (h > 0.5) {
-             ctx.fillRect(cx * chunkSizePixels + h * 50, cy * chunkSizePixels + h * 100, 20, 20);
+          ctx.save();
+          ctx.translate(cx * chunkSizePixels, cy * chunkSizePixels);
+          
+          if (biome === BiomeType.FOREST) {
+              ctx.fillStyle = 'rgba(0,0,0,0.05)';
+              for(let i=0; i<4; i++) {
+                  const x = (hash(cx, cy + i) * chunkSizePixels);
+                  const y = (hash(cx + i, cy) * chunkSizePixels);
+                  ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI*2); ctx.fill();
+              }
+          } else if (biome === BiomeType.SNOW) {
+              ctx.fillStyle = 'rgba(255,255,255,0.3)';
+              for(let i=0; i<5; i++) {
+                const x = (hash(cx, cy + i) * chunkSizePixels);
+                const y = (hash(cx + i, cy) * chunkSizePixels);
+                ctx.fillRect(x, y, 4, 4);
+              }
+          } else if (biome === BiomeType.DESERT) {
+              ctx.fillStyle = 'rgba(0,0,0,0.03)';
+              for(let i=0; i<3; i++) {
+                const x = (hash(cx, cy + i) * chunkSizePixels);
+                const y = (hash(cx + i, cy) * chunkSizePixels);
+                ctx.fillRect(x, y, 40, 4);
+              }
+          } else if (biome === BiomeType.CITY_RUINS) {
+              ctx.fillStyle = 'rgba(0,0,0,0.1)';
+              ctx.fillRect(20, 20, chunkSizePixels - 40, 5);
+              ctx.fillRect(20, chunkSizePixels - 20, chunkSizePixels - 40, 5);
+          } else if (biome === BiomeType.WATER_ISLAND) {
+              const pulse = Math.sin(Date.now() * 0.002 + h * 10) * 5;
+              ctx.fillStyle = 'rgba(255,255,255,0.1)';
+              ctx.beginPath();
+              ctx.arc(chunkSizePixels/2, chunkSizePixels/2, (chunkSizePixels/3) + pulse, 0, Math.PI*2);
+              ctx.fill();
           }
+          ctx.restore();
+
+          // Border blending
+          ctx.strokeStyle = 'rgba(0,0,0,0.03)';
+          ctx.strokeRect(cx * chunkSizePixels, cy * chunkSizePixels, chunkSizePixels, chunkSizePixels);
         }
       }
 

@@ -22,8 +22,8 @@ export const LEVELS = [
 export const BIOME_COLORS = {
   FOREST: '#2d5a27',
   DESERT: '#e3c6a4',
-  SNOW: '#ffffff',
-  CITY_RUINS: '#4a4a4a',
+  SNOW: '#e0f2f1',
+  CITY_RUINS: '#3a3a3a',
   WATER_ISLAND: '#0077be',
   MOUNTAINS: '#8b8b8b',
   CAVES: '#2a1a1a',

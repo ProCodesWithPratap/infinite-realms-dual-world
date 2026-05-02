@@ -70,6 +70,7 @@ export default function App() {
     }));
   };
 
+  const [pendingPlayers, setPendingPlayers] = useState<{ name: string, characterId: string }[] | null>(null);
   const [showLevelSelect, setShowLevelSelect] = useState(false);
 
   const startGame = (mode: GameMode, selectedPlayers: { name: string, characterId: string }[]) => {
@@ -120,8 +121,7 @@ export default function App() {
              <CharacterSelection 
                 isMultiplayer={gameState.mode === GameMode.LOCAL_MULTIPLAYER}
                 onSelect={(players) => {
-                    // Temporarily store players and show level select
-                    (window as any)._pendingPlayers = players;
+                    setPendingPlayers(players);
                     setShowLevelSelect(true);
                 }}
                 onBack={() => setGameState(prev => ({ ...prev, mode: GameMode.MENU }))}
@@ -141,10 +141,12 @@ export default function App() {
                     unlockedLevels={gameState.unlockedLevels}
                     currentLevel={gameState.currentLevel}
                     onSelect={(id) => {
-                        const players = (window as any)._pendingPlayers;
-                        setGameState(prev => ({ ...prev, currentLevel: id }));
-                        startGame(gameState.mode, players);
-                        setShowLevelSelect(false);
+                        if (pendingPlayers) {
+                            setGameState(prev => ({ ...prev, currentLevel: id }));
+                            startGame(gameState.mode, pendingPlayers);
+                            setShowLevelSelect(false);
+                            setPendingPlayers(null);
+                        }
                     }}
                     onBack={() => setShowLevelSelect(false)}
                 />

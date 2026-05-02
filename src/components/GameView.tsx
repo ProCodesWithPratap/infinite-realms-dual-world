@@ -30,28 +30,28 @@ export const GameView: React.FC<GameViewProps> = ({ gameState, setGameState, onE
         const collectibles: Collectible[] = [];
 
         // Simple seed-based random generation for initial area
-        for (let i = 0; i < 40; i++) {
+        for (let i = 0; i < 80; i++) {
             objects.push({
                 id: `tree_${i}`,
                 type: ObjectType.TREE,
-                pos: { x: (Math.random() - 0.5) * 4000, y: (Math.random() - 0.5) * 4000 },
+                pos: { x: (Math.random() - 0.5) * 6000, y: (Math.random() - 0.5) * 6000 },
                 health: 100,
                 yields: [{ itemId: 'wood', amount: 3 }]
             });
             objects.push({
                 id: `rock_${i}`,
                 type: ObjectType.ROCK,
-                pos: { x: (Math.random() - 0.5) * 4000, y: (Math.random() - 0.5) * 4000 },
+                pos: { x: (Math.random() - 0.5) * 6000, y: (Math.random() - 0.5) * 6000 },
                 health: 100,
                 yields: [{ itemId: 'stone', amount: 2 }]
             });
         }
 
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < 20; i++) {
             enemies.push({
                 id: `slime_${i}`,
                 type: 'SLIME',
-                pos: { x: (Math.random() - 0.5) * 4000, y: (Math.random() - 0.5) * 4000 },
+                pos: { x: (Math.random() - 0.5) * 5000, y: (Math.random() - 0.5) * 5000 },
                 health: 50,
                 maxHealth: 50,
                 speed: 40,
@@ -59,17 +59,17 @@ export const GameView: React.FC<GameViewProps> = ({ gameState, setGameState, onE
             });
         }
 
-        for (let i = 0; i < 30; i++) {
+        for (let i = 0; i < 60; i++) {
             collectibles.push({
                 id: `food_${i}`,
                 itemId: 'food',
-                pos: { x: (Math.random() - 0.5) * 3000, y: (Math.random() - 0.5) * 3000 },
+                pos: { x: (Math.random() - 0.5) * 4000, y: (Math.random() - 0.5) * 4000 },
                 amount: 1
             });
             collectibles.push({
                 id: `wood_pickup_${i}`,
                 itemId: 'wood',
-                pos: { x: (Math.random() - 0.5) * 3000, y: (Math.random() - 0.5) * 3000 },
+                pos: { x: (Math.random() - 0.5) * 4000, y: (Math.random() - 0.5) * 4000 },
                 amount: 2
             });
         }
